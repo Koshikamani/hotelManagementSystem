@@ -17,12 +17,12 @@ public class Booking {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // 👤 Who booked
+    //Who booked
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
-    // 🏨 Which physical room number (101, 102, etc.)
+    //Which physical room number (101, 102, etc.)
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
     @JoinColumn(name = "room_number_id", nullable = false)
     private RoomNumber roomNumber;
@@ -43,7 +43,7 @@ public class Booking {
     @Column(nullable = false)
     private double totalPrice;
 
-    // ⏱ Auto timestamp
+    // Auto timestamp
     @PrePersist
     protected void onCreate() {
         this.createdAt = LocalDateTime.now();
